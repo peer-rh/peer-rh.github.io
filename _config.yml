@@ -6,10 +6,20 @@ author:
   name: "Peer Rheinboldt"
   role: "MSc Data Science student"
   affiliation: "ETH Zürich"
-  email: "peer.rheinboldt@gmail.com"
+  email: "prheinboldt@ethz.ch"
   github: "peer-rh"
   scholar: "https://scholar.google.com/citations?user=YmxzhfYAAAAJ&hl=en"
   linkedin: "peer-rheinboldt"
+
+social:
+  name: "Peer Rheinboldt"
+  links:
+    - "https://github.com/peer-rh"
+    - "https://scholar.google.com/citations?user=YmxzhfYAAAAJ"
+    - "https://www.linkedin.com/in/peer-rheinboldt/"
+
+plugins:
+  - jekyll-seo-tag
 
 markdown: kramdown
 highlighter: rouge
@@ -22,6 +32,15 @@ collections:
 defaults:
   - scope:
       path: ""
+    values:
+      image:
+        path: /assets/profile/social.jpg
+        width: 760
+        height: 760
+      twitter:
+        card: summary
+  - scope:
+      path: ""
       type: "publications"
     values:
       layout: publication
@@ -31,3 +50,4 @@ exclude:
   - Gemfile.lock
   - README.md
   - vendor
+  - scripts

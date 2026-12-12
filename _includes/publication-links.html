@@ -12,8 +12,4 @@
   {% if publication.bibtex %}
     <a href="{{ publication.bibtex }}">BibTeX</a>
   {% endif %}
-  {% assign project_url = publication.project | default: publication.url %}
-  {% if project_url %}
-    <a href="{{ project_url | relative_url }}">Project</a>
-  {% endif %}
 </div>

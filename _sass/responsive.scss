@@ -1,0 +1,173 @@
+// Keep the city paintings proportional to the viewport height, even when
+// the sky has considerably more space on either side of the reading column.
+@media screen and (min-width: 1600px) {
+  :root {
+    --column: clamp(890px, 56vw, 1140px);
+    font-size: clamp(16px, 1vw, 20px);
+  }
+  body { font-size: 1.0625rem; }
+  .site-header { padding-block: 1.5rem; }
+  .site-nav { gap: 2.5rem; }
+  .site-title img { width: 2.625rem; height: auto; }
+  .site-main { margin-block: 3.5rem; }
+  .publication-page:not(.treeflash) { max-width: 47.5rem; margin-inline: auto; }
+  .abstract, .prose { max-width: 47.5rem; }
+  .home h2 { margin-top: 3rem; }
+  .home .research article, .home .news-list li { padding-block: 1.15rem; }
+  .news-list li { padding-left: 7rem; }
+  .news-list strong { margin-left: -7rem; }
+}
+@media screen and (min-width: 1500px), screen and (min-aspect-ratio: 2/1) {
+  .landscape {
+    --height: min(58vh, var(--margin) * 1.65, max(46vh, var(--margin) * .8));
+  }
+  .shore {
+    max-width: 95vh;
+    // Keep fractional pixels at the edge of the sky fully transparent.
+    mask-image: linear-gradient(var(--direction, to right), black 94%, transparent 99%);
+    mask-repeat: no-repeat;
+  }
+  .sky:before {
+    // The moon is 23.5% down a 1:3 sky painting.
+    --sky-top: min(-4%, 32vh - min(var(--margin), 95vh) * .82);
+    top: var(--sky-top);
+  }
+  .precipitation { --rain-width: min(100%, var(--height) * .94); width: var(--rain-width); }
+  .zurich .precipitation { left: auto; }
+}
+
+// Reuse both animated shores below the credits. Each one shows its half
+// of the original 3:2 ink painting, while the skies overlap in the middle.
+@media screen and (max-width: 940px) {
+  body { display: flex; flex-direction: column; min-height: 100svh; }
+  .site-shell { margin-block: 0 auto; }
+  .landscape {
+    position: relative;
+    inset: auto;
+    order: 1;
+    flex: none;
+    aspect-ratio: 3 / 2;
+    --height: 100%;
+  }
+  .shore {
+    width: 50%;
+    max-width: none;
+    overflow: visible;
+    mask: none;
+  }
+  .shore:before, [data-theme="dark"] .shore:before {
+    max-width: none;
+    background-size: 200% auto;
+    mask-image: linear-gradient(var(--direction, to right), black 92%, transparent),
+                linear-gradient(transparent, black 3%);
+    opacity: 1;
+  }
+  .ripples { width: 60%; }
+  .swift { bottom: calc(72% + var(--lift)); }
+  .precipitation { width: 100%; }
+  [data-weather] .sky {
+    width: 116%;
+    mask-image: linear-gradient(var(--direction, to right), black 48%, transparent),
+                linear-gradient(transparent, black 19%, black 38%, transparent 81%);
+  }
+  .zurich .sky { left: auto; }
+  .sky:before { min-width: 0; top: -16%; }
+  [data-weather="clear"] .sky:before {
+    transform: none;
+    width: 126%;
+    top: -44%;
+    left: -26%;
+  }
+}
+
+// At intermediate widths keep the portrait beside the introduction.
+@media screen and (min-width: 601px) and (max-width: 940px) {
+  :root { --column: min(80vw, 710px); }
+  .profile { grid-template-columns: 1fr 27%; gap: 6px 4%; }
+  .home h1 { font-size: 5.65vw; }
+  .home .site-main { margin-top: 32px; }
+  .role { text-wrap: balance; }
+  .social-links { justify-content: flex-start; gap: 8px 24px; }
+  .social-links a { min-height: 38px; }
+  .bio p { margin: 16px 0; }
+  .site-nav { gap: 26px; }
+}
+@media screen and (max-width: 760px) {
+  .site-header { padding-block: 13px; }
+  .site-title img { width: 36px; height: auto; }
+  .site-nav { gap: clamp(12px, 4.5vw, 28px); font-size: .91rem; }
+  .site-nav a { padding-block: 10px; }
+  .site-nav a:after { bottom: 3px; }
+  .appearance { width: 40px; height: 40px; margin-left: -4px; }
+  .site-main { margin-block: 32px 40px; }
+  .page-header h1 { font-size: clamp(2.15rem, 8.8vw, 3rem); }
+  .page-subtitle { margin: 8px 0 0; }
+  .page-header { margin-bottom: 25px; }
+  .page .prose h2, .publication-page:not(.treeflash) .prose h2 {
+    font-size: clamp(1.5rem, 5.5vw, 1.85rem);
+    margin: 30px 0 14px;
+  }
+  .page .prose p { text-wrap: pretty; }
+  .page .prose p:has(> strong + br) { text-wrap: balance; }
+  .page .publication-card h2 { margin: 7px 0 10px; font-size: 1.28rem; line-height: 1.28; }
+  .page .publication-venue, .eyebrow { font-size: .84rem; line-height: 1.5; }
+  .publication-card p { font-size: .96rem; }
+  .site-footer { font-size: .8rem; }
+}
+@media screen and (max-width: 600px) {
+  :root { --column: 87vw; }
+  .site-footer {
+    justify-content: center;
+    text-align: center;
+    gap: 0 1rem;
+    padding: 15px 0 20px;
+  }
+  .site-footer p { margin: 1px 0; }
+  .home .site-main { margin-top: 20px; }
+  .profile { display: flex; flex-direction: column; }
+  .profile header { text-align: center; }
+  .portrait { order: -1; width: clamp(138px, 41vw, 185px); margin: 0 auto 14px; }
+  .home h1 { font-size: clamp(2.05rem, 9.6vw, 2.9rem); }
+  .role { margin-top: 6px; font-size: clamp(.89rem, 3.9vw, 1.04rem); text-wrap: balance; }
+  .bio p { margin: 20px 0 14px; line-height: 1.65; text-wrap: pretty; }
+  .social-links {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    justify-content: space-around;
+    gap: 4px;
+    font-size: clamp(.76rem, 3.4vw, .9rem);
+  }
+  .social-links a {
+    flex-direction: column;
+    gap: 5px;
+    padding: 8px 0;
+    text-decoration: none;
+  }
+  .social-links svg { display: block; width: 21px; height: 21px; }
+  .home h2 { margin: 28px 0 14px; font-size: 1.62rem; }
+  .research article { padding: 18px 0 14px; }
+  .research h3 { font-size: 1.125rem; margin-bottom: 8px; text-wrap: balance; }
+  .research p { line-height: 1.55; }
+  .research .venue { margin-top: 4px; font-size: .9rem; }
+  .publication-links, .research .publication-links {
+    gap: 4px;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 14px;
+    flex-wrap: wrap;
+  }
+  .publication-links a, .research .publication-links a {
+    padding: 5px clamp(4px, 1.65vw, 10px);
+    min-height: 36px;
+    font-size: clamp(.74rem, 3.35vw, .89rem);
+  }
+  .research .publication-links { margin-top: 6px; }
+  .research .publication-links a { padding-inline: 0; font-size: .87rem; }
+  .news-list li { padding: 14px 0; }
+  .news-list strong { font-size: .86rem; margin-bottom: 4px; }
+}
+@media screen and (max-width: 365px) {
+  .site-nav { gap: 10px; font-size: .86rem; }
+  .site-title img { width: 32px; }
+  .site-footer { display: block; }
+}

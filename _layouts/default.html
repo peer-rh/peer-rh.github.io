@@ -4,13 +4,19 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% if page.title %}{{ page.title }} | {% endif %}{{ site.title }}</title>
-    <meta name="description" content="{{ page.description | default: site.description }}">
+    <link rel="icon" href="{{ '/assets/monogram.svg' | relative_url }}">
+    {% seo title=false %}
+    <script src="{{ '/assets/theme.js' | relative_url }}"></script>
+    <script defer src="{{ '/assets/weather.js' | relative_url }}"></script>
+    <script type="module" src="{{ '/assets/navigation.js' | relative_url }}"></script>
     <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}">
+    {% if page.stylesheet %}<link rel="stylesheet" data-page-style href="{{ page.stylesheet | relative_url }}">{% endif %}
   </head>
-  <body>
+  <body{% if page.url == '/' %} class="home"{% endif %}>
+    {% include landscape.html %}
     <div class="site-shell">
       {% include nav.html %}
-      <main class="site-main">
+      <main class="site-main" tabindex="-1"{% if page.page_module %} data-module="{{ page.page_module | relative_url }}"{% endif %}>
         {{ content }}
       </main>
       {% include footer.html %}

@@ -1,7 +1,6 @@
 ---
 layout: page
 title: Publications
-subtitle: Research papers, preprints, and project pages.
 permalink: /publications/
 ---
 

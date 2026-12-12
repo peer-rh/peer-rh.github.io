@@ -2,9 +2,12 @@
 layout: default
 ---
 
-<article class="page">
+<article class="page{% if page.article_class %} {{ page.article_class }}{% endif %}">
   <header class="page-header">
-    <h1>{{ page.title }}</h1>
+    <div class="page-title">
+      <h1>{{ page.title }}</h1>
+      {% if page.pdf %}<p class="publication-links"><a href="{{ page.pdf | relative_url }}">Download PDF</a></p>{% endif %}
+    </div>
     {% if page.subtitle %}
       <p class="page-subtitle">{{ page.subtitle }}</p>
     {% endif %}

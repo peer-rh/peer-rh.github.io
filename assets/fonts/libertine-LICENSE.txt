@@ -1,0 +1,4 @@
+Linux Libertine (libertine*.otf), copyright Philipp H. Poll.
+Dual-licensed under the SIL Open Font License 1.1 and the GNU GPL with font exception.
+Source: https://sourceforge.net/projects/linuxlibertine/ (copied from TeX Live's libertine package).
+Used only by the print stylesheet for the CV, to match the LaTeX version.

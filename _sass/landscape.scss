@@ -1,0 +1,104 @@
+// The two elevations share a 3:2 drawing. Anchor the outer edges and size
+// each half from the space beside the text, preserving the original scale.
+:root { --column: min(72vw, 890px); }
+.landscape {
+  --margin: calc((100vw - var(--column)) / 2);
+  --height: min(46vh, var(--margin) * 1.65);
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.shore {
+  --edge: left;
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: calc((100% - var(--column)) / 2);
+  height: 100%;
+  overflow: hidden;
+}
+.shore:before {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  max-width: calc(var(--height) * .75);
+  height: var(--height);
+  background: url("../architecture.webp") var(--edge) bottom / auto 100% no-repeat;
+  mask-image: linear-gradient(var(--direction, to right), black 56%, transparent 96%),
+              linear-gradient(transparent, black 3%);
+  mask-composite: intersect;
+  mix-blend-mode: multiply;
+  opacity: .83;
+}
+.zurich { left: auto; right: 0; --edge: right; --direction: to left; }
+.zurich:before { right: 0; }
+.ripples {
+  position: absolute;
+  width: calc(var(--height) * .45);
+  bottom: 0;
+  height: calc(var(--height) * .1);
+  stroke-width: 5;
+}
+.zurich .ripples { right: 0; transform: scaleX(-1); }
+.swift { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .swift {
+    --delay: -3.5s;
+    --lift: 0px;
+    display: block;
+    position: absolute;
+    width: clamp(14px, 1.4vw, 22px);
+    bottom: calc(var(--height) * .89 + var(--lift));
+    color: #233a51;
+    opacity: 0;
+    animation: glide 13s linear var(--delay) infinite;
+  }
+  .swift + .swift {
+    --lift: 22px;
+    width: clamp(10px, 1vw, 16px);
+    animation-delay: calc(var(--delay) + .9s);
+  }
+  .zurich .swift {
+    --delay: -8s;
+    animation-duration: 17s;
+    scale: -1 1;
+  }
+  // Mirror the flight path as well as the silhouette on the right.
+  .zurich { direction: rtl; }
+  .ripples path { animation: glimmer 3.2s ease-in-out infinite; }
+  .ripples path:nth-child(2) { animation-delay: -1.1s; }
+  .ripples path:nth-child(3) { animation-delay: -2.2s; }
+  .swift .wing {
+    transform-origin: center;
+    animation: wingbeat 3.6s ease-in-out var(--delay) infinite;
+  }
+}
+@keyframes wingbeat {
+  0%, 18%, 36%, 100% { transform: scaleY(1); }
+  9%, 27% { transform: scaleY(.42); }
+}
+@keyframes glide {
+  0% { inset-inline-start: -15%; opacity: 0; transform: translateY(8px) rotate(-21deg); }
+  10% { opacity: .78; }
+  25% { transform: translateY(-24px) rotate(-3deg); }
+  41% { opacity: .7; transform: translateY(-15px) rotate(11deg); }
+  59%, 100% { inset-inline-start: 90%; opacity: 0; transform: translateY(-31px) rotate(-32deg); }
+}
+@keyframes glimmer {
+  0%, 100% { opacity: 0; }
+  50% { opacity: .95; transform: translate(10px, 2px); }
+}
+@media (max-width: 940px) {
+  :root { --column: 76vw; }
+}
+@media (max-width: 760px) {
+  :root { --column: 86vw; }
+  .swift { width: 10px; }
+  .swift + .swift { display: none; }
+}
+@media print {
+  .landscape { display: none; }
+  .site-shell { width: 100%; }
+}

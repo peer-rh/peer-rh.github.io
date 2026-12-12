@@ -1,0 +1,7 @@
+<div class="cv-entry">
+  <p class="cv-head">
+    <span><strong>{% if include.url %}<a href="{{ include.url | absolute_url }}">{{ include.title }}</a>{% else %}{{ include.title }}{% endif %}</strong>{% if include.note %}<span class="cv-note"> · {{ include.note }}</span>{% endif %}</span>
+    <span class="cv-date">{{ include.date }}</span>
+  </p>
+  {% if include.role %}<p class="cv-role">{{ include.role }}</p>{% endif %}
+</div>

@@ -2,7 +2,7 @@
 title: "Steering Pretrained Drafters During Speculative Decoding"
 authors: "Frédéric Berdoz, Peer Rheinboldt, and Roger Wattenhofer"
 venue: "Proceedings of the AAAI Conference on Artificial Intelligence"
-year: 2026
+year: 2025
 date: 2026-03-14
 github: "https://github.com/ETH-DISCO/SD-square"
 arxiv: "https://arxiv.org/abs/2511.09844"

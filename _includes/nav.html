@@ -1,8 +1,16 @@
 <header class="site-header">
-  <a class="site-title" href="{{ '/' | relative_url }}">{{ site.title }}</a>
+  <a class="site-title" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home">
+    <img width="42" height="42" src="{{ '/assets/monogram.svg' | relative_url }}" alt="">
+  </a>
   <nav class="site-nav" aria-label="Primary">
     <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page"{% endif %}>Home</a>
     <a href="{{ '/publications/' | relative_url }}" {% if page.url contains '/publications/' %}aria-current="page"{% endif %}>Publications</a>
     <a href="{{ '/cv/' | relative_url }}" {% if page.url == '/cv/' %}aria-current="page"{% endif %}>CV</a>
+    <button class="appearance" type="button" hidden aria-label="Toggle color theme">
+      <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+        <path class="moon" d="M21 13A9 9 0 0111 3 9 9 0 1021 13Z"/>
+        <g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+      </svg>
+    </button>
   </nav>
 </header>

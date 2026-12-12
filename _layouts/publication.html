@@ -2,18 +2,18 @@
 layout: default
 ---
 
-<article class="publication-page">
+<article class="publication-page{% if page.article_class %} {{ page.article_class }}{% endif %}">
   <p class="eyebrow">
     {% if page.venue_url %}
       <a href="{{ page.venue_url }}">{{ page.venue }}</a>
     {% else %}
       {{ page.venue }}
     {% endif %}
-    {% if page.year %}<span>{{ page.year }}</span>{% endif %}
+    {% unless page.venue contains page.year %}<span>{{ page.year }}</span>{% endunless %}
   </p>
 
   <header class="publication-hero">
-    <h1>{{ page.title }}</h1>
+    <h1>{% if page.title_prefix %}<span>{{ page.title_prefix }}</span> {{ page.title | remove_first: page.title_prefix }}{% else %}{{ page.title }}{% endif %}</h1>
     {% if page.authors %}
       <p class="authors">{{ page.authors }}</p>
     {% endif %}
