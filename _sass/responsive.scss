@@ -27,7 +27,7 @@
     mask-image: linear-gradient(var(--direction, to right), black 94%, transparent 99%);
     mask-repeat: no-repeat;
   }
-  .sky:before {
+  .sky:before, .sky:after {
     // The moon is 23.5% down a 1:3 sky painting.
     --sky-top: min(-4%, 32vh - min(var(--margin), 95vh) * .82);
     top: var(--sky-top);
@@ -55,24 +55,27 @@
     overflow: visible;
     mask: none;
   }
-  .shore:before, [data-theme="dark"] .shore:before {
+  .shore:before, .shore:after,
+  [data-theme="dark"] .shore:before, [data-theme="dark"] .shore:after {
     max-width: none;
     background-size: 200% auto;
     mask-image: linear-gradient(var(--direction, to right), black 92%, transparent),
                 linear-gradient(transparent, black 3%);
-    opacity: 1;
   }
+  .shore:before, .shore.snowpack:after { opacity: 1; }
+  .shore.snowpack:before { opacity: 0; }
+  [data-theme="dark"] .shore.snowpack:before { opacity: 1; }
   .ripples { width: 60%; }
   .swift { bottom: calc(72% + var(--lift)); }
   .precipitation { width: 100%; }
-  [data-weather] .sky {
+  .sky {
     width: 116%;
     mask-image: linear-gradient(var(--direction, to right), black 48%, transparent),
                 linear-gradient(transparent, black 19%, black 38%, transparent 81%);
   }
   .zurich .sky { left: auto; }
-  .sky:before { min-width: 0; top: -16%; }
-  [data-weather="clear"] .sky:before {
+  .sky:before, .sky:after { min-width: 0; top: -16%; }
+  .sky:before {
     transform: none;
     width: 126%;
     top: -44%;

@@ -5,6 +5,7 @@
   const cacheKey = 'cityWeather-v2';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let lastCheck = 0;
+  let initial = true;
 
   // WMO weather codes. Mist and fog share the cloud treatment.
   function condition(code) {
@@ -99,11 +100,10 @@
     const shore = document.querySelector('.shore.' + city);
     const update = precipitation(shore.querySelector('canvas'));
     return current => {
-      const type = condition(current?.weather_code);
+      const type = condition(current?.weather_code) || 'clear';
       shore.classList.toggle('snowpack', current?.snow_depth > 0);
       if (shore.dataset.weather === type) return;
-      if (type) shore.dataset.weather = type;
-      else delete shore.dataset.weather;
+      shore.dataset.weather = type;
       update();
     };
   });
@@ -119,10 +119,18 @@
       const cached = JSON.parse(localStorage.getItem(cacheKey));
       if (cached && lastCheck - cached.time < refreshPeriod) {
         lastCheck = cached.time;
-        render(cached.data);
+        // Let the default clear sky paint first, then crossfade into the cached weather.
+        if (initial && !reduced.matches) {
+          initial = false;
+          requestAnimationFrame(() => setTimeout(() => render(cached.data), 250));
+        } else {
+          initial = false;
+          render(cached.data);
+        }
         return;
       }
     } catch { /* Storage can be disabled. */ }
+    initial = false;
 
     try {
       const response = await fetch(url, { signal: AbortSignal.timeout(10000), referrerPolicy: 'no-referrer' });

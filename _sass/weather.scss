@@ -9,7 +9,10 @@
   --link-bg: #203348;
   --surface: #fff;
   .site-title img { filter: invert(1); }
-  .site-nav a:after { background: #e9aa65; }
+  .site-nav a:after {
+    background: #ffe1a0;
+    box-shadow: 0 0 8px color-mix(in srgb, #ffe1a0 40%, transparent);
+  }
   .portrait { mix-blend-mode: lighten; }
   .portrait .ink { display: none; }
   .portrait .nocturne { display: block; filter: none; }
@@ -35,80 +38,114 @@
 .site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; }
 .site-footer p { margin: 6px 0; }
 
-.snowpack:before { background-image: url("../architecture-snow.webp"); }
+.shore:after { background-image: url("../architecture-snow.webp"); }
+.shore.snowpack:before { opacity: 0; }
+.shore.snowpack:after { opacity: .83; }
 .shore { --drop: #386185; }
 [data-theme="dark"] .shore {
   --drop: #c3def4;
-  &:before {
+  &:before, &:after {
     background-image: url("../architecture-night.webp");
-    opacity: 1;
     mix-blend-mode: normal;
     mask-image: linear-gradient(var(--direction, to right), black 56%, transparent 96%),
                 linear-gradient(transparent, black 6%);
   }
-  &.snowpack:before { background-image: url("../architecture-night-snow.webp"); }
+  &:before { opacity: 1; }
+  &:after { background-image: url("../architecture-night-snow.webp"); opacity: 0; }
+  &.snowpack:before { opacity: 1; }
+  &.snowpack:after { opacity: 1; }
   .swift { display: none; }
   .ripples { stroke: #ffe1a0; }
 }
 
-// One half of each tall painting is cloudy, the other is clear. Let the
-// viewport crop the sides so the cloud formations and moon keep their shape.
+// One half of each tall painting is cloudy (:after), the other is clear (:before).
+// Default to a clear blue/starry sky so the weather crossfades in cleanly.
 .sky, .precipitation {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
-  display: none;
   mask-repeat: no-repeat;
   mask-image: linear-gradient(var(--direction, to right), black 45%, transparent);
 }
-[data-weather] .sky {
-  display: block;
+.sky {
   mix-blend-mode: multiply;
-  opacity: .75;
   mask-image: linear-gradient(var(--direction, to right), black 22%, transparent 98%),
               linear-gradient(black 50%, transparent 91%);
   mask-composite: intersect;
 }
-.sky:before {
+.sky:before, .sky:after {
   content: "";
   position: absolute;
   width: 116%;
   min-width: 36vh;
   aspect-ratio: 1 / 3;
   top: -4%;
-  left: 50%;
-  transform: translateX(-50%);
   background: url("../sky-day.webp") left center / 201% auto no-repeat;
 }
-.zurich .sky { transform: scaleX(-1); --direction: to right; }
-[data-weather="clear"] .sky { opacity: .51; }
-[data-weather="clear"] .sky:before {
+.sky:before {
   background-position: right center;
   --sky-offset: min(0px, 36% - 10vh);
   left: var(--sky-offset);
   transform: scaleX(-1);
+  opacity: .51;
 }
-[data-weather="rain"] .sky { opacity: .95; }
-[data-theme="dark"] .sky { mix-blend-mode: lighten; opacity: .98; }
-[data-theme="dark"] .sky:before { background-image: url("../sky-night.webp"); }
-// On a clear night show a single moon, with just stars on the other side.
-[data-theme="dark"] .berlin[data-weather="clear"] + .zurich[data-weather="clear"] .sky:before {
+.sky:after {
+  left: 50%;
+  transform: translateX(-50%);
+  opacity: 0;
+}
+.zurich .sky { transform: scaleX(-1); --direction: to right; }
+[data-weather="cloudy"] .sky:before,
+[data-weather="rain"] .sky:before,
+[data-weather="snow"] .sky:before { opacity: 0; }
+[data-weather="cloudy"] .sky:after,
+[data-weather="snow"] .sky:after { opacity: .75; }
+[data-weather="rain"] .sky:after { opacity: .95; }
+[data-theme="dark"] .sky { mix-blend-mode: lighten; }
+[data-theme="dark"] .sky:before,
+[data-theme="dark"] .sky:after { background-image: url("../sky-night.webp"); }
+[data-theme="dark"] .sky:before { opacity: .98; }
+[data-theme="dark"] [data-weather="cloudy"] .sky:before,
+[data-theme="dark"] [data-weather="rain"] .sky:before,
+[data-theme="dark"] [data-weather="snow"] .sky:before { opacity: 0; }
+[data-theme="dark"] [data-weather="cloudy"] .sky:after,
+[data-theme="dark"] [data-weather="rain"] .sky:after,
+[data-theme="dark"] [data-weather="snow"] .sky:after { opacity: .98; }
+// Keep a single moon in the sky, with stars on the other side.
+[data-theme="dark"] .zurich .sky:before {
   mask-image: radial-gradient(circle at 72.5% 23.5%, transparent 5%, black 12%);
 }
-[data-weather="rain"] .precipitation, [data-weather="snow"] .precipitation { display: block; }
+.precipitation { opacity: 0; }
+[data-weather="rain"] .precipitation, [data-weather="snow"] .precipitation { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
-  .sky:before { animation: breeze 35s ease-in-out infinite; }
-  .zurich .sky:before { animation-delay: -15s; }
+  .shore:before, .shore:after { transition: opacity 1.8s ease-in-out; }
+  .sky:before, .sky:after { transition: opacity 1.5s ease-in-out; }
+  .sky:after { animation: breeze 35s ease-in-out infinite; }
+  .zurich .sky:after { animation-delay: -15s; }
   [data-weather="clear"] .sky:before { animation: shimmer 14s ease-in-out infinite; }
+  .precipitation { transition: opacity 1.2s ease .35s; }
 }
-@keyframes shimmer { 50% { opacity: .84; } }
+@keyframes shimmer { 50% { filter: opacity(.84); } }
 @keyframes breeze {
   0%, 100% { transform: translate(-56%, 0); }
   50% { transform: translate(-44%, -2%); }
 }
 @media (max-width: 760px) {
-  [data-weather] .sky { opacity: .55; }
+  .sky:before,
+  [data-theme="dark"] .sky:before,
+  [data-weather="cloudy"] .sky:after,
+  [data-weather="rain"] .sky:after,
+  [data-weather="snow"] .sky:after,
+  [data-theme="dark"] [data-weather="cloudy"] .sky:after,
+  [data-theme="dark"] [data-weather="rain"] .sky:after,
+  [data-theme="dark"] [data-weather="snow"] .sky:after { opacity: .55; }
+  [data-weather="cloudy"] .sky:before,
+  [data-weather="rain"] .sky:before,
+  [data-weather="snow"] .sky:before,
+  [data-theme="dark"] [data-weather="cloudy"] .sky:before,
+  [data-theme="dark"] [data-weather="rain"] .sky:before,
+  [data-theme="dark"] [data-weather="snow"] .sky:before { opacity: 0; }
 }
 @media print {
   .appearance { display: none; }

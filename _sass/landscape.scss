@@ -17,10 +17,12 @@
   width: calc((100% - var(--column)) / 2);
   height: 100%;
   overflow: hidden;
+  isolation: isolate;
 }
-.shore:before {
+.shore:before, .shore:after {
   content: "";
   position: absolute;
+  z-index: -1;
   bottom: 0;
   width: 100%;
   max-width: calc(var(--height) * .75);
@@ -32,8 +34,9 @@
   mix-blend-mode: multiply;
   opacity: .83;
 }
+.shore:after { opacity: 0; }
 .zurich { left: auto; right: 0; --edge: right; --direction: to left; }
-.zurich:before { right: 0; }
+.zurich:before, .zurich:after { right: 0; }
 .ripples {
   position: absolute;
   width: calc(var(--height) * .45);

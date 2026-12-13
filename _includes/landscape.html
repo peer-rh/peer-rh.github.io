@@ -1,7 +1,7 @@
 <div class="landscape" aria-hidden="true">
   {% assign cities = "berlin,zurich" | split: "," %}
   {% for city in cities %}
-    <div class="shore {{ city }}">
+    <div class="shore {{ city }}" data-weather="clear">
       <div class="sky"></div>
       <canvas class="precipitation"></canvas>
       {% for bird in (1..2) %}
