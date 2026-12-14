@@ -47,7 +47,7 @@
   &:before, &:after {
     background-image: url("../architecture-night.webp");
     mix-blend-mode: normal;
-    mask-image: linear-gradient(var(--direction, to right), black 56%, transparent 96%),
+    mask-image: linear-gradient(var(--direction, to right), var(--city-fade)),
                 linear-gradient(transparent, black 6%);
   }
   &:before { opacity: 1; }
@@ -70,7 +70,9 @@
 }
 .sky {
   mix-blend-mode: multiply;
-  mask-image: linear-gradient(var(--direction, to right), black 22%, transparent 98%),
+  mask-image: linear-gradient(var(--direction, to right), black 12%,
+                rgba(0, 0, 0, .86) 30%, rgba(0, 0, 0, .48) 54%,
+                rgba(0, 0, 0, .14) 77%, rgba(0, 0, 0, .03) 90%, transparent 98%),
               linear-gradient(black 50%, transparent 91%);
   mask-composite: intersect;
 }

@@ -11,6 +11,9 @@
 }
 .shore {
   --edge: left;
+  // Ease the artwork into the page with a long, faint inner edge.
+  --city-fade: black 38%, rgba(0, 0, 0, .92) 50%, rgba(0, 0, 0, .5) 68%,
+               rgba(0, 0, 0, .12) 85%, rgba(0, 0, 0, .03) 92%, transparent 98%;
   position: absolute;
   left: 0;
   bottom: 0;
@@ -28,7 +31,7 @@
   max-width: calc(var(--height) * .75);
   height: var(--height);
   background: url("../architecture.webp") var(--edge) bottom / auto 100% no-repeat;
-  mask-image: linear-gradient(var(--direction, to right), black 56%, transparent 96%),
+  mask-image: linear-gradient(var(--direction, to right), var(--city-fade)),
               linear-gradient(transparent, black 3%);
   mask-composite: intersect;
   mix-blend-mode: multiply;
