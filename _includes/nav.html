@@ -1,9 +1,7 @@
 <header class="site-header">
-  <a class="site-title" href="{{ '/' | relative_url }}" aria-label="{{ site.title }} home">
-    <img width="42" height="42" src="{{ '/assets/monogram.svg' | relative_url }}" alt="">
-  </a>
+  <a class="site-title" href="{{ '/' | relative_url }}" aria-label="/home/peer-rh — {{ site.title }} home"><span>/home/</span>peer-rh</a>
   <nav class="site-nav" aria-label="Primary">
-    <a href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page"{% endif %}>Home</a>
+    <a class="nav-home" href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page"{% endif %}>Home</a>
     <a href="{{ '/publications/' | relative_url }}" {% if page.url contains '/publications/' %}aria-current="page"{% endif %}>Publications</a>
     <a href="{{ '/cv/' | relative_url }}" {% if page.url == '/cv/' %}aria-current="page"{% endif %}>CV</a>
     <button class="appearance" type="button" hidden aria-label="Toggle color theme">
